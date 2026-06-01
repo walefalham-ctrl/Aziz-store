@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AZIZ STORE | متجر عزيز</title>
+    <!-- استدعاء مكتبة تليجرام السحرية -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <!-- استدعاء أيقونات FontAwesome لمظهر احترافي -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0b0f17;
+            --card-bg: #131924;
+            --accent-color: #0088cc; /* لون تليجرام الأزرق */
+            --green-color: #00c853;
+            --text-color: #ffffff;
+            --text-muted: #8b9bb4;
+            --border-color: #1f293d;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            padding-bottom: 80px; /* مساحة للشريط السفلي */
+            user-select: none;
+        }
+
+        .container {
+            padding: 15px;
+            max-width: 500px;
+            margin: auto;
+        }
+
+        /* الهيدر اللامع */
+        .header {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border-color);
+            background: linear-gradient(180deg, #131924 0%, #0b0f17 100%);
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+            color: var(--text-color);
+            letter-spacing: 1px;
+        }
+
+        .header p {
+            margin: 5px 0 0 0;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* أزرار التنقل (Tabs) السفلي */
+        .nav-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--card-bg);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            z-index: 1000;
+        }
+
+        .nav-item {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .nav-item i {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .nav-item.active {
+            color: var(--accent-color);
+        }
+
+        /* صفحات المحتوى */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* بطاقات المنتجات */
+        .section-title {
+            font-size: 18px;
+            margin: 20px 0 10px 0;
+            color: var(--text-muted);
+            border-right: 4px solid var(--accent-color);
+            padding-right: 10px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .product-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .product-card:active {
+            transform: scale(0.98);
+        }
+
+        .product-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .product-icon {
+            width: 50px;
+            height: 50px;
+            background-color: #1f293d;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--accent-color);
+        }
+
+        .product-details h3 {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        .product-details p {
+            margin: 4px 0 0 0;
+            color: var(--green-color);
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .btn-add {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* صفحة السلة */
+        .cart-item {
+            background-color: var(--card-bg);
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-total {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .btn-checkout {
+            background-color: var(--green-color);
+            color: white;
+            border: none;
+            padding: 14px;
+            width: 100%;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+
+        /* صفحة الدعم */
+        .support-box {
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الهيدر الثابت -->
+    <div class="header">
+        <h1>AZIZ STORE</h1>
+        <p>الوجهة الأولى لقطع الـ Cronus Zen والسكربتات الاحترافية</p>
+    </div>
+
+    <div class="container">
+        
+        <!-- صفحة المتجر -->
+        <div id="store-page" class="page active">
+            <div class="section-title">القطع والمعدات</div>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-info">
+                        <div class="product-icon"><i class="fa-solid fa-gamepad"></i></div>
+                        <div class="product-details">
+                            <h3>قطعة Cronus Zen الأصلية</h3>
+                            <p>450 ريال</p>
+                        </div>
+                    </div>
+                    <button class="btn-add" onclick="addToCart('قطعة Cronus Zen', 450)">+ إضافة</button>
+                </div>
+            </div>
+
+            <div class="section-title">السكربتات الاحترافية (VIP)</div>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-info">
+                        <div class="product-icon" style="color: #ff3d00;"><i class="fa-solid fa-crosshairs"></i></div>
+                        <div class="product-details">
+                            <h3>سكربت Warzone / COD (ثبات + ايم)</h3>
+                            <p>100 ريال</p>
+                        </div>
+                    </div>
+                    <button class="btn-add" onclick="addToCart('سكربت Warzone / COD', 100)">+ إضافة</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-info">
+                        <div class="product-icon" style="color: #ea80fc;"><i class="fa-solid fa-hammer"></i></div>
+                        <div class="product-details">
+                            <h3>سكربت Fortnite (بناء سريع + ماكرو)</h3>
+                            <p>90 ريال</p>
+                        </div>
+                    </div>
+                    <button class="btn-add" onclick="addToCart('سكربت Fortnite', 90)">+ إضافة</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- صفحة سلة المشتريات -->
+        <div id="cart-page" class="page">
+            <div class="section-title">سلة المشتريات الخاص بك</div>
+            <div id="cart-items-container">
+                <!-- المنتجات المضافة ستظهر هنا ديناميكياً -->
+                <p style="text-align: center; color: var(--text-muted);">السلة فارغة حالياً 🛒</p>
+            </div>
+            <div class="cart-total">
+                <span>الإجمالي:</span>
+                <span id="total-price">0 ريال</span>
+            </div>
+            <button class="btn-checkout" onclick="checkout()">إتمام الطلب عبر تليجرام 🚀</button>
+        </div>
+
+        <!-- صفحة الدعم الفني -->
+        <div id="support-page" class="page">
+            <div class="section-title">الدعم الفني والتركيب</div>
+            <div class="support-box">
+                <i class="fa-solid fa-circle-info" style="font-size: 40px; color: var(--accent-color); margin-bottom: 15px;"></i>
+                <h3>هل تحتاج مساعدة في ضبط السكربت؟</h3>
+                <p style="color: var(--text-muted); font-size: 14px; line-height: 1.6;">عند شرائك لأي سكربت، ستحصل على ملف الشرح الكامل لطريقة تثبيته عبر برنامج Zen Studio مجاناً.</p>
+                <button class="btn-checkout" style="background-color: var(--accent-color);" onclick="window.location.href='https://t.me/تأكد_من_وضع_يوزرك_هنا'">تواصل مع الإدارة مباشرة</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- شريط التنقل السفلي الاحترافي -->
+    <div class="nav-bar">
+        <div class="nav-item active" onclick="switchPage('store-page', this)">
+            <i class="fa-solid fa-store"></i>
+            <span>المتجر</span>
+        </div>
+        <div class="nav-item" onclick="switchPage('cart-page', this)">
+            <i class="fa-solid fa-shopping-cart"></i>
+            <span>السلة</span>
+        </div>
+        <div class="nav-item" onclick="switchPage('support-page', this)">
+            <i class="fa-solid fa-headset"></i>
+            <span>الدعم</span>
+        </div>
+    </div>
+
+    <script>
+        // تهيئة تطبيق التليجرام
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+
+        let cart = [];
+
+        // التنقل بين الصفحات
+        function switchPage(pageId, element) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            
+            document.getElementById(pageId).classList.add('active');
+            element.classList.add('active');
+        }
+
+        // إضافة منتج للسلة
+        function addToCart(name, price) {
+            cart.push({ name: name, price: price });
+            updateCartUI();
+            tg.HapticFeedback.notificationOccurred('success'); // اهتزاز خفيف بالهاتف عند الإضافة
+        }
+
+        // تحديث واجهة السلة
+        function updateCartUI() {
+            const container = document.getElementById('cart-items-container');
+            const totalSpan = document.getElementById('total-price');
+            
+            if (cart.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: var(--text-muted);">السلة فارغة حالياً 🛒</p>';
+                totalSpan.innerText = '0 ريال';
+                return;
+            }
+
+            container.innerHTML = '';
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                total += item.price;
+                container.innerHTML += `
+                    <div class="cart-item">
+                        <span>${item.name}</span>
+                        <span style="color: var(--green-color); font-weight:bold;">${item.price} ريال</span>
+                    </div>
+                `;
+            });
+
+            totalSpan.innerText = total + ' ريال';
+        }
+
+        // إتمام الطلب وإرسال البيانات للبوت الخاص بك
+        function checkout() {
+            if (cart.length === 0) {
+                tg.showAlert('سلتك فارغة، أضف بعض المنتجات أولاً!');
+                return;
+            }
+
+            let orderText = "طلب جديد من متجر عزيز 🎮:\n\n";
+            let total = 0;
+            cart.forEach(item => {
+                orderText += `- ${item.name}\n`;
+                total += item.price;
+            });
+            orderText += `\nإجمالي الحساب: ${total} ريال\n\nالرجاء تزويدي بتفاصيل الدفع والشحن.`;
+
+            // إرسال البيانات فوراً إلى محادثة البوت الأساسية وإغلاق الـ Web App تلقائياً
+            tg.sendData(orderText);
+            tg.close();
+        }
+    </script>
+</body>
+</html>
